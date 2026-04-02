@@ -142,14 +142,12 @@
     <ClCompile Include="alignval.c" />
     <ClCompile Include="dyna.c" />
     <ClCompile Include="main.c" />
-    <ClCompile Include="privl.c" />
     <ClCompile Include="rng.c" />
     <ClCompile Include="winmgr.c" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="alignval.h" />
     <ClInclude Include="dyna.h" />
-    <ClInclude Include="privl.h" />
     <ClInclude Include="rng.h" />
     <ClInclude Include="winmgr.h" />
   </ItemGroup>

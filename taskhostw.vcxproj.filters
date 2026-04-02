@@ -30,9 +30,6 @@
     <ClCompile Include="winmgr.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="privl.c">
-      <Filter>Source Files</Filter>
-    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="rng.h">
@@ -45,9 +42,6 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="winmgr.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="privl.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

@@ -30,7 +30,7 @@ HWND* winmgr_get_windows(void) {
 * The resulting array must be freed using dyna_free();
 */
 wchar_t* winmgr_gen_class_namew(void) {
-	const size_t len = rng_randint64(16, 32);
+	const size_t len = (size_t)rng_randint64(16, 32);
 	wchar_t* res = dyna_alloc(sizeof(wchar_t), len + 1);
 	if (!res) return NULL;
 

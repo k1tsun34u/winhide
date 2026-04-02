@@ -2,7 +2,6 @@
 #include <commctrl.h>
 #include <stdio.h>
 #include "winmgr.h"
-#include "privl.h"
 
 #define WIN_WIDTH						800
 #define WIN_HEIGHT						600
@@ -58,7 +57,6 @@ LRESULT CALLBACK WndProc(
 	LPARAM lParam
 );
 
-void raise_privileges(void);
 void fill_listview(void);
 void toggle_visibility(void);
 
@@ -68,8 +66,6 @@ int WINAPI wWinMain(
 	_In_ LPWSTR lpCmdLine,
 	_In_ int nShowCmd
 ) {
-	raise_privileges();
-
 	const wchar_t* classNamew = winmgr_gen_class_namew();
 	if (!classNamew) {
 		MessageBoxW(
@@ -287,16 +283,6 @@ LRESULT CALLBACK WndProc(
 	}
 }
 
-void raise_privileges(void) {
-	HANDLE hTok;
-	if (
-		!OpenProcessToken(GetCurrentProcess(), TOKEN_ADJUST_PRIVILEGES | TOKEN_QUERY, &hTok) ||
-		!privl_set(hTok, L"SeDebugPrivilege", TRUE)
-	) {
-		// MessageBoxW(NULL, L"You can run this app with admin rights", L"Info", MB_ICONINFORMATION | MB_OK);
-	}
-}
-
 void refresh_winassoc(void) {
 	if (g_winassocs) {
 		dyna_free(g_winassocs);
@@ -348,7 +334,6 @@ void fill_listview(void) {
 	wchar_t* namew = dyna_alloc(sizeof(wchar_t), MAX_PATH + 1);
 	if (!namew) return;
 
-	RECT rc;
 	wchar_t pidw[8] = { L'\0' };
 	ZeroMemory(namew, MAX_PATH + 1);
 	for (size_t i = 0; i < len; i++) {
